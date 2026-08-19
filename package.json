@@ -1,0 +1,24 @@
+{
+  "name": "pos-desktop",
+  "version": "1.0.0",
+  "description": "A point-of-sale desktop application: Electron + Node.js + PostgreSQL, with barcode validation, split invoicing, and an append-only inventory ledger.",
+  "license": "MIT",
+  "author": "Hariharasudhan",
+  "main": "src/main/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "smoke": "electron . --smoke",
+    "migrate": "node db/migrate.js",
+    "seed": "node db/migrate.js --seed",
+    "test": "node --test test/*.test.js",
+    "test:all": "node --test test/*.test.js test/integration/*.test.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "pg": "^8.12.0"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0"
+  }
+}
