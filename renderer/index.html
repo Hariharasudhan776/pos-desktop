@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!--
+      No remote origins: a till should work with the network unplugged, and a
+      CSP this strict means a stray script tag cannot phone home either.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:;"
+    />
+    <title>pos-desktop</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>pos-desktop</h1>
+      <span id="status" role="status" aria-live="polite">ready</span>
+    </header>
+
+    <main>
+      <section class="pane">
+        <h2>Scan</h2>
+        <!--
+          A barcode scanner is a keyboard that types digits and presses Enter,
+          so the scan field is an ordinary text input with a submit handler.
+          autofocus keeps it ready between items without the cashier clicking.
+        -->
+        <form id="scan-form">
+          <input
+            id="scan"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            autofocus
+            placeholder="Scan or type a barcode, then Enter"
+            aria-label="Barcode"
+          />
+          <button type="submit">Add</button>
+        </form>
+        <p id="scan-error" class="error" role="alert"></p>
+
+        <h2>Catalogue</h2>
+        <ul id="catalogue" class="catalogue"></ul>
+      </section>
+
+      <section class="pane">
+        <h2>Cart</h2>
+        <table id="cart">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th class="num">Qty</th>
+              <th class="num">Price</th>
+              <th class="num">Total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="cart-body"></tbody>
+        </table>
+        <p id="cart-empty" class="muted">Nothing scanned yet.</p>
+
+        <dl class="totals">
+          <dt>Subtotal</dt><dd id="t-subtotal">0.000</dd>
+          <dt>Tax</dt><dd id="t-tax">0.000</dd>
+          <dt class="grand">Total</dt><dd id="t-total" class="grand">0.000</dd>
+        </dl>
+
+        <h2>Payment</h2>
+        <form id="pay-form">
+          <label for="method">Method</label>
+          <select id="method">
+            <option value="cash">Cash</option>
+            <option value="card">Card</option>
+            <option value="voucher">Voucher</option>
+          </select>
+          <label for="tendered">Tendered</label>
+          <input id="tendered" type="text" inputmode="decimal" autocomplete="off" placeholder="0.000" />
+          <button type="submit" id="pay">Take payment</button>
+        </form>
+        <p id="pay-error" class="error" role="alert"></p>
+        <p id="receipt" class="receipt"></p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
